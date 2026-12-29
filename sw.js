@@ -1,6 +1,14 @@
 // 分分 offline copy. Written by scripts/postbuild.mjs, do not edit.
 const VERSION = '95a116dd98', SHELL = 'fenfen-app-' + VERSION, FILES = ["./","./icon-180.png","./icon-192.png","./index-Cjzixh4n.js","./index-yPIB-akO.css","./manifest.webmanifest","./num-400.woff2","./num-700.woff2","./worker-C65wVdcy.js"];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))); });
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const got = await Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })))); if (got.some((r) => !r.ok)) throw new Error('not all files are there yet');
+    // Right after an update a web host can still hand out the previous page for a moment. Mixing it with new files would
+    // open to nothing, so the copy on the phone stays as it is until page and files belong together; the next visit tries again.
+    const page = await got[0].clone().text(); if (!FILES.filter((f) => /^\.\/index-/.test(f)).every((f) => page.includes(f.slice(2)))) throw new Error('page and files do not match yet');
+    const c = await caches.open(SHELL); await Promise.all(FILES.map((f, i) => c.put(f, got[i])));
+  })());
+});
 self.addEventListener('activate', (e) => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('fenfen-app-') && k !== SHELL) await caches.delete(k); await self.clients.claim(); })()); });
 self.addEventListener('message', (e) => { if (e.data === 'go') self.skipWaiting(); });
 self.addEventListener('fetch', (e) => {
