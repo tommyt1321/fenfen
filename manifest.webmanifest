@@ -1,0 +1,18 @@
+{
+  "name": "分分",
+  "short_name": "分分",
+  "description": "拍收据，选谁吃了什么，按真实汇率算好每个人要还多少。",
+  "lang": "zh-Hans",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#27379b",
+  "theme_color": "#27379b",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
