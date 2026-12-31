@@ -1,5 +1,5 @@
 // 分分 offline copy. Written by scripts/postbuild.mjs, do not edit.
-const VERSION = '0276f130cd', SHELL = 'fenfen-app-' + VERSION, FILES = ["./","./icon-180.png","./icon-192.png","./index-C5VDkk_Y.js","./index-eh3UkHrX.css","./manifest.webmanifest","./num-400.woff2","./num-700.woff2","./worker-C65wVdcy.js"];
+const VERSION = 'c8ad14ad9e', SHELL = 'fenfen-app-' + VERSION, FILES = ["./","./icon-180.png","./icon-192.png","./index-Tiwu6t2J.css","./index-a7U9GWbJ.js","./manifest.webmanifest","./num-400.woff2","./num-700.woff2","./worker-C65wVdcy.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const got = await Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })))); if (got.some((r) => !r.ok)) throw new Error('not all files are there yet');
