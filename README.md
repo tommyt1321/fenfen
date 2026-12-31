@@ -38,6 +38,19 @@ app 有新版本时，打开会出现「有新版本」，点一下就好，资�
 这个 repository 的名字、你的用户名，还有 Public 设定。网址一变，手机里的资料就对不上了。
 Cloudflare 账号里叫 `fenfen-sync` 的 Worker，和 `tommyt1321.workers.dev` 这个名字也不要删、不要改，朋友之间的同步靠它。
 
+## 费用：全部免费
+
+| 做什么 | 用谁的 | 费用 |
+| --- | --- | --- |
+| 放 app 的网页 | GitHub Pages | 免费，条件是 repository 保持 Public |
+| 朋友之间同步 | Cloudflare Workers（Free） | 免费，每天有上限；用超了只会停到马来西亚时间早上 8 点，不会收费 |
+| 实时汇率 | Coinbase 公开的价钱 | 免费，不用账号 |
+| 备用的实时汇率 | [Price data by CoinGecko](https://www.coingecko.com) | 免费，不用账号，要写明出处 |
+| 每天的汇率和走势 | Frankfurter；备用 currency-api（jsDelivr） | 免费，不用账号 |
+| 读收据上的字 | 在手机上读，不上传 | 免费 |
+
+没有放进任何付费的钥匙或账号，所以不会有账单。不要做的两件事：把这个 repository 改成 Private；在 Cloudflare 按升级（Workers Paid）。
+
 ## 用到的开源项目
 
-PP-OCRv6 文字识别模型（Apache-2.0）、ONNX Runtime Web（MIT）、React（MIT）、Phosphor Icons（MIT）。票据数字字体改自 OCR-B（Norbert Schwarz、Matthew Skala），图标上的字来自 Noto Sans SC（OFL）。实时汇率来自 Coinbase，每天的参考汇率来自各国央行（Frankfurter）。二维码用 qr（MIT）。
+PP-OCRv6 文字识别模型（Apache-2.0）、ONNX Runtime Web（MIT）、React（MIT）、Phosphor Icons（MIT）。票据数字字体改自 OCR-B（Norbert Schwarz、Matthew Skala），图标上的字来自 Noto Sans SC（OFL）。二维码用 qr（MIT）。授权全文在 [licenses.txt](licenses.txt)。
